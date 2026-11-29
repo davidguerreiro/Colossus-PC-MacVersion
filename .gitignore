@@ -1,0 +1,35 @@
+# Unity caches and per-user settings. Unity regenerates these on each machine.
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/.utmp/
+
+# Local builds, captures, and generated debug output.
+/[Bb]uild/
+/[Bb]uilds/
+/[Mm]emory[Cc]aptures/
+/[Rr]ecordings/
+/*_BackUpThisFolder_ButDontShipItWithYourGame/
+/*_BurstDebugInformation_DoNotShip/
+/sysinfo.txt
+/mono_crash.*
+
+# IDE caches and Unity-generated project files. Shared VS Code settings are versioned.
+/.vs/
+/.idea/
+/.vsconfig
+/*.csproj
+/*.sln
+/*.slnx
+/*.unityproj
+*.csproj.user
+*.suo
+*.DotSettings.user
+
+# macOS and Windows filesystem metadata.
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
