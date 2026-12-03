@@ -48,3 +48,22 @@ These are design constraints, not a request to implement every mechanic. Detaile
 - Keep field and method visibility as restrictive as practical. Use interfaces only where they provide meaningful contracts.
 
 These conventions may evolve. Do not reintroduce previous project instructions or assume additional mandatory documentation.
+
+## Rewired map controls -- Keyboard
+
+This is the current map for controls in Rewired.
+
+0: RightArrow (MovementHorizontal+)
+1: LeftArrow (MovementHorizontal-)
+2: UpArrow (MovementVertical+)
+3: DownArrow (MovementVertical-)
+4: Z (Action+)
+5: A (Block+)
+6: S (Shoot+)
+7: X (Attack+)
+8: Return (Menu+)
+9: W (Equipable+)
+10: Space (Start+)
+11: Backspace (Select+)
+12: Alpha1 (Up+)
+13: Alpha2 (Right+)
