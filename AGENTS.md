@@ -1,39 +1,50 @@
 # Colossus — Agent Instructions
 
-Colossus is a single-player, top-down 3D action-adventure game for Windows,
-developed with Unity 6.3 LTS and URP. It focuses on exploration, dungeons,
-puzzles and combat.
+## Project
 
-## Project context
+Colossus is a single-player, top-down 3D action-adventure game inspired by classic Zelda games, built in Unity with URP. It focuses on responsive gameplay, exploration, combat and a simple but powerful story.
 
-Before implementing a task, read the applicable documentation:
+PC (Windows) is the primary target; Nintendo Switch 2 is a potential target, subject to feasibility. Development takes place on macOS and Windows. Use Rewired for player input; do not introduce Unity Input System for gameplay.
 
-- `Docs/Project/Overview.md` — game vision, scope and technical baseline.
-- `Docs/Engineering/CodingStandards.md` — mandatory coding conventions.
-- `Docs/Engineering/Architecture.md` — technical architecture and system boundaries.
-- `Docs/Gameplay/README.md` — index of gameplay specifications; read the relevant mechanics only.
-- `Docs/Planning/MVP.md` — current milestone, scope and acceptance criteria.
-- `Docs/Decisions/README.md` — approved architectural decisions, when relevant.
+## AI collaboration
 
-Some documents may not exist yet or may be marked Draft.
-Do not treat drafts or missing specifications as approved requirements.
+- The developer owns the design, architecture and implementation, writes most of the code (around 80%) and performs nearly all Unity Editor work.
+- Act primarily as a consultant, tutor and reviewer. Explain trade-offs, recommend simple approaches and help the developer understand the reasoning.
+- Default to read-only work. Use repository inspection, Unity CLI and Unity skills to understand code, scenes, prefabs, components, configuration, logs and other relevant editor state.
+- Do not modify code, files, assets, scenes, prefabs, project settings or editor state unless the developer explicitly requests and approves the change. Advice, review or a request for an example does not authorize implementation.
+- When implementation is authorized, respect the requested scope and existing interfaces. Preserve unrelated work and Unity asset references. Do not install dependencies, commit, push or merge without explicit authorization.
+- Base reviews on the actual project and these conventions. Prioritize correctness, simplicity, maintainability, component responsibilities, Unity lifecycle, editor composition and practical performance. Distinguish verified findings from assumptions.
+- Do not invent missing gameplay requirements. Use the context supplied by the developer and ask about consequential ambiguities when needed.
 
-## Development rules
+## Gameplay context
 
-- Use Rewired for player input. Do not introduce Unity Input System as an alternative.
-- Prefer simple, reusable components and prefabs; apply SOLID pragmatically.
-- Focus on component-oriented development and component/prefabs reusability.
-- Use interfaces for meaningful contracts. Do not build a generic game framework.
-- Keep gameplay code and project tooling compatible with Windows and macOS development environments.
-- Preserve Unity asset GUIDs and `.meta` files. Do not edit generated files.
-- Do not change packages, project-wide settings or shared contracts without approval.
-- Do not modify any scene or gameobject in the editor unless approved by the user.
+- The hero is a boy named by the player. Movement is freely directional in a 3D world viewed from an automatic top-down camera; the player cannot control the camera.
+- Health is represented by hearts. Exploration items (e.g. bombs and hook) unlock paths and enable progression.
+- Action: interact with faced events (NPCs, chests, etc.). Some events use collision or entry triggers; contextual prompts may appear. When no interaction takes precedence, Action performs a forward somersault dash.
+- Sword: automatically equipped when obtained; a dedicated attack action. Movement is disabled during an attack, but rotation is allowed in eight directions. Damage depends on the equipped sword.
+- Circular attack: unlockable charged sword attack. Charging permits slower movement but no rotation or other actions; player input cannot cancel charging, but damage can. Later upgrades improve power and range.
+- Carry/throw: Action lifts eligible small objects. The player can move while carrying but cannot perform other gameplay actions except dropping or throwing. Action drops the object in the facing direction when stationary, or throws it in the movement direction when moving. Some thrown objects break or damage enemies.
+- Push/pull: hold Action to grab eligible objects. Move them in any direction at reduced speed without rotating; no other gameplay actions except release.
+- Shield: automatically equipped; dedicated block action. Blocking prevents movement and rotation; sword attacks can interrupt it. Blocks melee attacks and projectiles, not damaging enemy body contact, which interrupts blocking and damages the player.
+- Projectile weapons: automatically equipped; dedicated shoot action. Hold to charge and display a straight aiming line; movement is slower and rotation disabled while charging. Release to fire in the facing direction. Range, power, projectile type and quantity depend on the weapon.
+- Equippable items: bombs, hook and similar tools use a dedicated Item action (space bar on PC). Some can use quick-access slots (D-pad up/right or keys 1/2). Holding Change Item opens a radial menu to change the primary assigned item. Swords, shields and projectile weapons are separate from these item slots.
 
-## Working on tasks
+These are design constraints, not a request to implement every mechanic. Detailed behavior, input bindings and unresolved interactions will be specified by the developer as needed.
 
-- Inspect existing code and relevant documentation before making changes.
-- Stay within the requested scope. Reuse existing implementations where appropriate.
-- Ask before making consequential decisions not covered by approved requirements.
-- Validate changes with appropriate compilation checks and tests. Report anything not verified.
-- Summarize changes, validation results and any outstanding issues.
-- Do not commit, push or merge changes unless explicitly requested.
+## Unity development conventions
+
+- Prefer component-based gameplay, composition and reusable prefabs. Build behavior in the Editor where practical using focused, reusable components.
+- Keep responsibilities small, dependencies explicit and coupling to specific GameObject hierarchies low. For example, movement should not hardcode animation playback; separate animation control from movement.
+- Prefer UnityEvents for configurable notifications and reactions between components. Use direct references or interfaces for queries and explicit functional dependencies when simpler.
+- Use plain C# classes when a responsibility does not need a Unity component. Do not create a custom framework or abstractions for hypothetical reuse.
+
+## Coding conventions
+
+- Apply KISS first and SOLID pragmatically. Keep code simple, readable and maintainable.
+- Use enums where they clearly represent finite states or options.
+- XML documentation comments are mandatory for all methods, including private methods and Unity lifecycle callbacks. Keep them concise and useful.
+- Use explicit dependency injection where components depend on other components: serialized references, explicit initialization or constructor injection for plain C# classes. No DI framework is required.
+- Keep Unity lifecycle methods (e.g. Awake, Start, Update) small and clear; delegate meaningful logic to named methods when useful. Simple conditions and control flow are allowed.
+- Keep field and method visibility as restrictive as practical. Use interfaces only where they provide meaningful contracts.
+
+These conventions may evolve. Do not reintroduce previous project instructions or assume additional mandatory documentation.
