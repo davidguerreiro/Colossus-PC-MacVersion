@@ -3386,9 +3386,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c137f4bf7c7a64b70a044875ab98c8ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInit
-  playerInput: {fileID: 0}
-  playerMovement: {fileID: 0}
-  playerAnimation: {fileID: 0}
+  PlayerInput: {fileID: 4322311005695673465}
+  PlayerMovement: {fileID: 514026334041661723}
+  PlayerAnimation: {fileID: 2749455570181826576}
 --- !u!114 &4322311005695673465
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3413,10 +3413,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d71e3d318b9bf4400bebcca0b6d10378, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  canMove: 1
+  CanMove: 0
   moveSpeed: 4
   rotateSpeed: 15
   gravity: -9.81
+  OnAllowMovement:
+    m_PersistentCalls:
+      m_Calls: []
+  OnRestrictMovement:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 514026334041661723}
+        m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
+        m_MethodName: ResetPlanarSpeed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2039362916652033689
 GameObject:
   m_ObjectHideFlags: 0

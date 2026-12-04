@@ -1,19 +1,32 @@
 using System.Numerics;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 
 /// <summary>
 /// Uses <see cref="PlayerInput"/> to move the player through a
 /// <see cref="CharacterController"/> and turn toward the input direction
 /// while movement is enabled.
 /// </summary>
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour, ILocomotionSpeed
 {
     [Header("Configurables")]
-    public bool canMove;
-    public float moveSpeed;
-    public float rotateSpeed;
-    public float gravity;
+    public bool CanMove;
+    public float PlanarSpeed { get; private set; }
+
+    [SerializeField]
+    private float moveSpeed;
+
+    [SerializeField]
+    private float rotateSpeed;
+
+    [SerializeField]
+    private float gravity;
+
+   [Header("Events")]
+    public UnityEvent OnAllowMovement;
+    public UnityEvent OnRestrictMovement;
+
 
     private PlayerInput playerInput;
     private CharacterController characterController;
@@ -22,9 +35,12 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (canMove)
+        if (CanMove)
         {
             MovePlayer();
+        } else
+        {
+            ResetPlanarSpeed();
         }
     }
 
@@ -42,7 +58,6 @@ public class PlayerMovement : MonoBehaviour
         UnityEngine.Vector3 moveInput = playerInput.GetFieldMovementVector();
 
         // TODO: Check how to get the speed to be passed to LocomotionAnimation
-
         if (moveInput.sqrMagnitude > 0.01f)
         {
             RotatePlayer(moveInput);
@@ -69,7 +84,8 @@ public class PlayerMovement : MonoBehaviour
     /// </summary>
     public void AllowPlayerFieldMovement()
     {
-        canMove = true;
+        CanMove = true;
+        OnAllowMovement?.Invoke();
     }
 
     /// <summary>
@@ -77,7 +93,17 @@ public class PlayerMovement : MonoBehaviour
     /// </summary>
     public void RestrictPlayerFieldMovement()
     {
-        canMove = false;
+        CanMove = false;
+        OnRestrictMovement?.Invoke();
+    }
+
+    /// <summary>
+    /// Reset planar speed - player real speed on
+    /// movement.
+    /// </summary>
+    public void ResetPlanarSpeed()
+    {
+        PlanarSpeed = 0;
     }
 
     /// <summary>

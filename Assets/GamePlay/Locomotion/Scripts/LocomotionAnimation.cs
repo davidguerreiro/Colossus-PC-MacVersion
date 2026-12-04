@@ -5,6 +5,7 @@ using UnityEngine.UIElements;
 /// Manages all animation states and updates animator based on external input
 /// or machine state.
 /// </summary>
+[RequireComponent(typeof(Animator))]
 public class LocomotionAnimation : MonoBehaviour
 {
     private Animator anim;

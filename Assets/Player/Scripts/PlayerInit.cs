@@ -7,9 +7,9 @@ using UnityEngine;
 public class PlayerInit : MonoBehaviour
 {
     [Header("Dependencies")]
-    public PlayerInput playerInput;
-    public PlayerMovement playerMovement;
-    public LocomotionAnimation playerAnimation;
+    public PlayerInput PlayerInput;
+    public PlayerMovement PlayerMovement;
+    public LocomotionAnimation PlayerAnimation;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,12 +25,12 @@ public class PlayerInit : MonoBehaviour
     public void InitPlayerModules()
     {
         // init read module input from player.
-        playerInput.Init();
+        PlayerInput.Init();
 
         // init movement player module.
-        playerMovement.Init(playerInput);
+        PlayerMovement.Init(PlayerInput);
 
         // init player animation module.
-        playerAnimation.Init();
+        PlayerAnimation.Init();
     }
 }
