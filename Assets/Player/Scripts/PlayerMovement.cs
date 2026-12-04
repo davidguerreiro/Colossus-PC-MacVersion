@@ -2,6 +2,11 @@ using System.Numerics;
 using Unity.VisualScripting;
 using UnityEngine;
 
+/// <summary>
+/// Uses <see cref="PlayerInput"/> to move the player through a
+/// <see cref="CharacterController"/> and turn toward the input direction
+/// while movement is enabled.
+/// </summary>
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Configurables")]
@@ -56,7 +61,7 @@ public class PlayerMovement : MonoBehaviour
     public void RotatePlayer(UnityEngine.Vector3 towards)
     {
         UnityEngine.Quaternion targetRotation = UnityEngine.Quaternion.LookRotation(towards);
-        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotateSpeed);
+        transform.rotation = UnityEngine.Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotateSpeed);
     }
 
     /// <summary>

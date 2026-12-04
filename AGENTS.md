@@ -28,6 +28,7 @@ PC (Windows) is the primary target; Nintendo Switch 2 is a potential target, sub
 - Shield: automatically equipped; dedicated block action. Blocking prevents movement and rotation; sword attacks can interrupt it. Blocks melee attacks and projectiles, not damaging enemy body contact, which interrupts blocking and damages the player.
 - Projectile weapons: automatically equipped; dedicated shoot action. Hold to charge and display a straight aiming line; movement is slower and rotation disabled while charging. Release to fire in the facing direction. Range, power, projectile type and quantity depend on the weapon.
 - Equippable items: bombs, hook and similar tools use a dedicated Item action (space bar on PC). Some can use quick-access slots (D-pad up/right or keys 1/2). Holding Change Item opens a radial menu to change the primary assigned item. Swords, shields and projectile weapons are separate from these item slots.
+- Stun: Both enemies and player can be stunned under some conditions (to be defined). When stuned, entity is not able to perform any action. For enemies, to leave stun state is always a matter of time (seconds passed since stuned). For the player, stun can be broken by: 1.Time passed 2. Getting damage 3. Pressing action button repeatly several times, which increases the number of seconds passed and allows player to leave stun early.
 
 These are design constraints, not a request to implement every mechanic. Detailed behavior, input bindings and unresolved interactions will be specified by the developer as needed.
 
@@ -76,6 +77,8 @@ This is the current map for controls in Rewired.
 3: Dash -- "Dash" -- Triggered when performing dash or in dash status.
 4: Block -- "Block" --  Triggered when in blocking status.
 5: Shoot -- "Shoot" --  Triggered when shooting a projectile (only enemies)
+6: Damage -- "Damage" -- Triggered when causing damage to certain enemies. 
+7: Stun -- "Stun" -- Triggered when player or enemy is stunned.
 6: Death -- "Death" -- Triggered when HP goes to 0.
 7: Special1 -- "Special1" -- Animation state reserved for Special enemies attack.
 8: Special2 -- "Special2" -- Animation state reserved for Special enemies attack.

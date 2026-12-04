@@ -3323,6 +3323,9 @@ GameObject:
   m_Component:
   - component: {fileID: 8627347177568907704}
   - component: {fileID: 4932882948559879943}
+  - component: {fileID: 5071132850171720392}
+  - component: {fileID: 4322311005695673465}
+  - component: {fileID: 514026334041661723}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -3371,6 +3374,49 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0.74, z: 0}
+--- !u!114 &5071132850171720392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1980123239493406442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c137f4bf7c7a64b70a044875ab98c8ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInit
+  playerInput: {fileID: 0}
+  playerMovement: {fileID: 0}
+  playerAnimation: {fileID: 0}
+--- !u!114 &4322311005695673465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1980123239493406442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7c306a4fdc5d442e8bbe0f933a4f6a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInput
+--- !u!114 &514026334041661723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1980123239493406442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d71e3d318b9bf4400bebcca0b6d10378, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  canMove: 1
+  moveSpeed: 4
+  rotateSpeed: 15
+  gravity: -9.81
 --- !u!1 &2039362916652033689
 GameObject:
   m_ObjectHideFlags: 0
@@ -6581,6 +6627,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6088099935051532004}
   - component: {fileID: 4688096388025753672}
+  - component: {fileID: 2749455570181826576}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -6649,6 +6696,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2749455570181826576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3295988626732030002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cafa718ee8e40a1a641ae9c0989e23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocomotionAnimation
 --- !u!1 &3312744982355938267
 GameObject:
   m_ObjectHideFlags: 0
