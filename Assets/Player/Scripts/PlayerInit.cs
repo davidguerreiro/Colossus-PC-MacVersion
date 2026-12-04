@@ -31,6 +31,6 @@ public class PlayerInit : MonoBehaviour
         PlayerMovement.Init(PlayerInput);
 
         // init player animation module.
-        PlayerAnimation.Init();
+        PlayerAnimation.Init(PlayerMovement);
     }
 }

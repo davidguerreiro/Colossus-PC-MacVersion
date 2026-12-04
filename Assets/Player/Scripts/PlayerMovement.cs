@@ -2,6 +2,7 @@ using System.Numerics;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UIElements;
 
 /// <summary>
 /// Uses <see cref="PlayerInput"/> to move the player through a
@@ -55,18 +56,38 @@ public class PlayerMovement : MonoBehaviour, ILocomotionSpeed
             return;
         }
 
+        const float minImput = 0.1f;
         UnityEngine.Vector3 moveInput = playerInput.GetFieldMovementVector();
 
-        // TODO: Check how to get the speed to be passed to LocomotionAnimation
-        if (moveInput.sqrMagnitude > 0.01f)
+        // calculate rotation.
+        if (moveInput.sqrMagnitude <= minImput * minImput)
         {
+            moveInput = UnityEngine.Vector3.zero;
+        } else
+        {
+            moveInput = UnityEngine.Vector3.ClampMagnitude(moveInput, 1f);
             RotatePlayer(moveInput);
         }
 
-        velocity.y = gravity * Time.deltaTime;
+        // apply gravity.
+        float deltaTime = Time.fixedDeltaTime;
 
-        UnityEngine.Vector3 movement = moveInput.normalized * moveSpeed * Time.deltaTime + velocity * Time.deltaTime;
+        if (characterController.isGrounded && velocity.y < 0f)
+        {
+            velocity.y = -0.5f;
+        } else
+        {
+            velocity.y += gravity * deltaTime;
+        }
+
+        UnityEngine.Vector3 movement = (moveInput.normalized * moveSpeed + velocity) * deltaTime;
+        UnityEngine.Vector3 startPosition = transform.position;
+
         characterController.Move(movement);
+
+        // TODO: Check if it is worthy to move this to OnMoving Unity Event to avoid the direct call in MovePlayer
+        // and allow other events to be triggered when moving.
+        PlanarSpeed = PlanarMovement.CalculateSpeed(transform.position - startPosition, Time.deltaTime);
     }
 
     /// <summary>

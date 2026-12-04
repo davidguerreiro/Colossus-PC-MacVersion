@@ -9,11 +9,13 @@ using UnityEngine.UIElements;
 public class LocomotionAnimation : MonoBehaviour
 {
     private Animator anim;
+    private ILocomotionSpeed speedSource;
 
     // Update is called once per frame
     void Update()
     {
-        
+        // update animation movement speed param.
+        UpdateSpeedParam(speedSource.PlanarSpeed);
     }
 
     private void UpdateSpeedParam(float speed)
@@ -24,8 +26,9 @@ public class LocomotionAnimation : MonoBehaviour
     /// <summary>
     /// Init class method.
     /// </summary>
-    public void Init()
+    public void Init(ILocomotionSpeed speedSource)
     {
         anim = GetComponent<Animator>();
+        this.speedSource = speedSource;
     }
 }
