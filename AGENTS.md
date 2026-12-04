@@ -67,3 +67,19 @@ This is the current map for controls in Rewired.
 11: Backspace (Select+)
 12: Alpha1 (Up+)
 13: Alpha2 (Right+)
+
+## Animation standard for player and interactable items (Enemies, NPC, etc)
+
+0: Idle -- "Idle" -- Standard, default state animation.
+1: Moving -- "Moving" -- Triggered when moving at normal speed.
+2: Melee -- "Melee" -- Triggered when performing a melee attack.
+3: Dash -- "Dash" -- Triggered when performing dash or in dash status.
+4: Block -- "Block" --  Triggered when in blocking status.
+5: Shoot -- "Shoot" --  Triggered when shooting a projectile (only enemies)
+6: Death -- "Death" -- Triggered when HP goes to 0.
+7: Special1 -- "Special1" -- Animation state reserved for Special enemies attack.
+8: Special2 -- "Special2" -- Animation state reserved for Special enemies attack.
+9: Special3 -- "Special3" -- Animation state reserved for Special enemies attack.
+
+-- For player only
+To be defined (charging bow, grab and throw, use equipable items, etc) 
