@@ -24,6 +24,9 @@ public class PlayerMovement : MonoBehaviour, ILocomotionSpeed
     [SerializeField]
     private float gravity;
 
+    [SerializeField, Min(0f)]
+    private float groundedDownSpeed = 4.5f;
+
    [Header("Events")]
     public UnityEvent OnAllowMovement;
     public UnityEvent OnRestrictMovement;
@@ -74,7 +77,7 @@ public class PlayerMovement : MonoBehaviour, ILocomotionSpeed
 
         if (characterController.isGrounded && velocity.y < 0f)
         {
-            velocity.y = -0.5f;
+            velocity.y = -groundedDownSpeed;
         } else
         {
             velocity.y += gravity * deltaTime;
