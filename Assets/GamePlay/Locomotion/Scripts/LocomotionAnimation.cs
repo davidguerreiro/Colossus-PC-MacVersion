@@ -9,26 +9,43 @@ using UnityEngine.UIElements;
 public class LocomotionAnimation : MonoBehaviour
 {
     private Animator anim;
-    private ILocomotionSpeed speedSource;
+    private ILocomotionState stateSource;
 
     // Update is called once per frame
     void Update()
     {
         // update animation movement speed param.
-        UpdateSpeedParam(speedSource.PlanarSpeed);
+        UpdateSpeedParam(stateSource.PlanarSpeed);
+
+        // update animation falling or grounded.
+        UpdateGroundedParam(stateSource.IsGrounded);
     }
 
+    /// <summary>
+    /// Updates animation speed parameter based on source speed.
+    /// </summary>
+    /// <param name="speed">float</param>
     private void UpdateSpeedParam(float speed)
     {
         anim.SetFloat("Speed", speed);
     }
 
     /// <summary>
+    /// Updates grounded animation parameter based on source
+    /// isGrounded.
+    /// </summary>
+    /// <param name="isGrounded">bool</param>
+    private void UpdateGroundedParam(bool isGrounded)
+    {
+        anim.SetBool("Grounded", isGrounded);
+    }
+
+    /// <summary>
     /// Init class method.
     /// </summary>
-    public void Init(ILocomotionSpeed speedSource)
+    public void Init(ILocomotionState stateSource)
     {
         anim = GetComponent<Animator>();
-        this.speedSource = speedSource;
+        this.stateSource = stateSource;
     }
 }

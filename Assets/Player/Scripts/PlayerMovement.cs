@@ -9,11 +9,12 @@ using UnityEngine.UIElements;
 /// <see cref="CharacterController"/> and turn toward the input direction
 /// while movement is enabled.
 /// </summary>
-public class PlayerMovement : MonoBehaviour, ILocomotionSpeed
+public class PlayerMovement : MonoBehaviour, ILocomotionState
 {
     [Header("Configurables")]
     public bool CanMove;
     public float PlanarSpeed { get; private set; }
+    public bool IsGrounded { get; private set; }
 
     [SerializeField]
     private float moveSpeed;
@@ -91,6 +92,7 @@ public class PlayerMovement : MonoBehaviour, ILocomotionSpeed
         // TODO: Check if it is worthy to move this to OnMoving Unity Event to avoid the direct call in MovePlayer
         // and allow other events to be triggered when moving.
         PlanarSpeed = PlanarMovement.CalculateSpeed(transform.position - startPosition, Time.deltaTime);
+        IsGrounded = characterController != null && characterController.isGrounded;
     }
 
     /// <summary>
