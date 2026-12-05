@@ -8,6 +8,9 @@ using UnityEngine.UIElements;
 [RequireComponent(typeof(Animator))]
 public class LocomotionAnimation : MonoBehaviour
 {
+    [SerializeField, Min(0)]
+    private float failAnimationDelay = 0.08f;
+    private float airboneTime;
     private Animator anim;
     private ILocomotionState stateSource;
 
@@ -37,7 +40,15 @@ public class LocomotionAnimation : MonoBehaviour
     /// <param name="isGrounded">bool</param>
     private void UpdateGroundedParam(bool isGrounded)
     {
-        anim.SetBool("Grounded", isGrounded);
+        if (isGrounded)
+        {
+            airboneTime = 0f;
+            anim.SetBool("Grounded", isGrounded);
+            return;
+        }
+
+        airboneTime += Time.deltaTime;
+        anim.SetBool("Grounded", airboneTime < failAnimationDelay);
     }
 
     /// <summary>

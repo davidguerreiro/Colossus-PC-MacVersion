@@ -3400,7 +3400,7 @@ CharacterController:
   m_Enabled: 1
   serializedVersion: 3
   m_Height: 1.4
-  m_Radius: 0.4
+  m_Radius: 0.35
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
@@ -3449,6 +3449,7 @@ MonoBehaviour:
   moveSpeed: 5
   rotateSpeed: 15
   gravity: -25
+  groundedDownSpeed: 4.5
   OnAllowMovement:
     m_PersistentCalls:
       m_Calls: []
@@ -6758,6 +6759,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21cafa718ee8e40a1a641ae9c0989e23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocomotionAnimation
+  failAnimationDelay: 0.05
 --- !u!1 &3312744982355938267
 GameObject:
   m_ObjectHideFlags: 0
