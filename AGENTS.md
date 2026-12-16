@@ -85,4 +85,8 @@ This is the current map for controls in Rewired.
 9: Special3 -- "Special3" -- Animation state reserved for Special enemies attack.
 
 -- For player only
-To be defined (charging bow, grab and throw, use equipable items, etc) 
+To be defined (charging bow, grab and throw, use equipable items, etc)
+
+## Additional game context
+
+More context will be added during game development in Docs folder.
