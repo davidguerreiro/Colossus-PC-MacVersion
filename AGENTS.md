@@ -47,6 +47,7 @@ These are design constraints, not a request to implement every mechanic. Detaile
 - Use explicit dependency injection where components depend on other components: serialized references, explicit initialization or constructor injection for plain C# classes. No DI framework is required.
 - Keep Unity lifecycle methods (e.g. Awake, Start, Update) small and clear; delegate meaningful logic to named methods when useful. Simple conditions and control flow are allowed.
 - Keep field and method visibility as restrictive as practical. Use interfaces only where they provide meaningful contracts.
+- Is is preferible, when possible, to call methods in Start, Update, OnEnable and any other in-built Unity method rather than write logic code inside those methods. This is done to keep those as clean as possible. The mimimun logic should be written straight into Start and Update, only when neccesary (an If else to call methods inside is fine).
 
 These conventions may evolve. Do not reintroduce previous project instructions or assume additional mandatory documentation.
 

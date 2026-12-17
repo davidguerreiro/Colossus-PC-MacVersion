@@ -10,12 +10,13 @@ public class PlayerInit : MonoBehaviour
     public PlayerInput PlayerInput;
     public PlayerMovement PlayerMovement;
     public LocomotionAnimation PlayerAnimation;
+    public FootstepTrigger FootstepTrigger;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         // TODO: This will be called from Level initialization and must
-        // be called afeter player spawn.
+        // be called after player spawn.
         InitPlayerModules();
     }
 
@@ -32,5 +33,8 @@ public class PlayerInit : MonoBehaviour
 
         // init player animation module.
         PlayerAnimation.Init(PlayerMovement);
+
+        // init player footsteps sound trigger.
+        FootstepTrigger.Init(PlayerMovement);
     }
 }

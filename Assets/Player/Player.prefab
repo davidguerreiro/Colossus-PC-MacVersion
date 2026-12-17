@@ -3357,6 +3357,8 @@ GameObject:
   - component: {fileID: 5071132850171720392}
   - component: {fileID: 4322311005695673465}
   - component: {fileID: 514026334041661723}
+  - component: {fileID: 8890045909401035358}
+  - component: {fileID: 4345713139913826013}
   - component: {fileID: 2701448914777714906}
   m_Layer: 0
   m_Name: Player
@@ -3422,6 +3424,7 @@ MonoBehaviour:
   PlayerInput: {fileID: 4322311005695673465}
   PlayerMovement: {fileID: 514026334041661723}
   PlayerAnimation: {fileID: 2749455570181826576}
+  FootstepTrigger: {fileID: 4345713139913826013}
 --- !u!114 &4322311005695673465
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3469,6 +3472,34 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &8890045909401035358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1980123239493406442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d8a7884128154281ad0e52f01d7ea81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActionSoundPlayer
+  footstepClip: {fileID: 8300000, guid: fbbd3a6f9f8614e519561343ea4d9a9e, type: 3}
+  dashClip: {fileID: 0}
+--- !u!114 &4345713139913826013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1980123239493406442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b5dc46bff66a4c02ac688d25c83bcaf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepTrigger
+  stepInterval: 0.35
+  soundPlayer: {fileID: 8890045909401035358}
 --- !u!82 &2701448914777714906
 AudioSource:
   m_ObjectHideFlags: 0
