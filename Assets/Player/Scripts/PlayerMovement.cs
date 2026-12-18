@@ -141,6 +141,7 @@ public class PlayerMovement : MonoBehaviour, ILocomotionState
     public void WarpTo(UnityEngine.Vector3 position, UnityEngine.Quaternion rotation)
     {
         transform.SetPositionAndRotation(position, rotation);
+        Physics.SyncTransforms();
         velocity = UnityEngine.Vector3.zero;
 
         ResetPlanarSpeed();

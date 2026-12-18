@@ -6,6 +6,20 @@ public class LevelInit : MonoBehaviour
     [SerializeField] 
     private PlayerSpawn[] entryPoints;
 
+    private PlayerMovement playerMovement;
+
+    /// <summary>
+    /// Init level entry point.
+    /// </summary>
+    /// <param name="spawnId">string</param>
+    public void InitLevel(string spawnId)
+    {
+        SpawnPlayer(spawnId);
+        
+        // TODO: Allow movement after cover UI fades out.
+        playerMovement.AllowPlayerFieldMovement();
+    }
+
     /// <summary>
     /// Find entry point to spawn player in level initialization.
     /// </summary>
@@ -13,7 +27,7 @@ public class LevelInit : MonoBehaviour
     /// <returns>PlayerSpawn</returns>
     /// <exception cref="ArgumentException"></exception>
     /// <exception cref="InvalidOperationException"></exception>
-    public PlayerSpawn FindEntryPoint(string spawnId)
+    private PlayerSpawn FindEntryPoint(string spawnId)
     {
         if (string.IsNullOrWhiteSpace(spawnId))
         {
@@ -38,5 +52,25 @@ public class LevelInit : MonoBehaviour
         }
 
         return match ?? throw new InvalidOperationException($"Entry point '{spawnId}' was not found in '{gameObject.scene.name}'.");
+    }
+
+    /// <summary>
+    /// Spawn player in the game scene using a player spawn
+    /// marker.
+    /// </summary>
+    /// <param name="spawnId">spawnId</param>
+    private void SpawnPlayer(string spawnId)
+    {
+        PlayerSpawn spawn = FindEntryPoint(spawnId);
+        playerMovement.WarpTo(spawn.Position, spawn.Rotation);
+    }
+
+    /// <summary>
+    /// Init class method.
+    /// </summary>
+    /// <param name="playerMovement">PlayerMovement</param>
+    public void Init(PlayerMovement playerMovement)
+    {
+        this.playerMovement = playerMovement;
     }
 }

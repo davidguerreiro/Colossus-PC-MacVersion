@@ -7,6 +7,10 @@ public class GameInit : MonoBehaviour
     [Header("Game Modules")]   
     public PlayerInit PlayerInit;
 
+    [Header("Scene Level Init Reference")]
+    [SerializeField]
+    private LevelInit levelInit;
+
     [Header("Event Hooks")]
     public UnityEvent onBeforeLoadingEvents;
     public UnityEvent onAfterLoadingEvents;
@@ -14,13 +18,14 @@ public class GameInit : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        InitGame();   
+        InitGame();
+        InitLevel();
     }
 
     /// <summary>
     /// Init game modules before gameplay and level init starts.
     /// </summary>
-    public void InitGame()
+    private void InitGame()
     {   onBeforeLoadingEvents?.Invoke();
         // TODO: Pull data from current save game file to player and any other module that require saved data.
 
@@ -30,5 +35,14 @@ public class GameInit : MonoBehaviour
         // TODO: Add here all the other game modules initialization.
 
         onAfterLoadingEvents?.Invoke();
+    }
+
+    /// <summary>
+    /// Init level.
+    /// </summary>
+    private void InitLevel()
+    {
+        levelInit.Init(PlayerInit.PlayerMovement);
+        levelInit.InitLevel("DefaultScene");
     }
 }
