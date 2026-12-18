@@ -1,12 +1,22 @@
 fileFormatVersion: 2
-guid: 875149d8a6a854a4ba3226fa50af4048
-timeCreated: 1779412426
-licenseType: Store
-PluginImporter:
+guid: 619875f25465ed842af8e0417d39e5ab
+AssetOrigin:
   serializedVersion: 1
+  productId: 21676
+  packageName: Rewired
+  packageVersion: 1.1.65.5
+  assetPath: Assets/Rewired/Internal/Libraries/Runtime/Rewired_tvOS.dll
+  uploadId: 1023140
+PluginImporter:
+  externalObjects: {}
+  serializedVersion: 3
   iconMap: {}
   executionOrder: {}
+  defineConstraints: []
   isPreloaded: 0
+  isOverridable: 0
+  isExplicitlyReferenced: 0
+  validateReferences: 1
   platformData:
     Android:
       enabled: 0
@@ -21,28 +31,15 @@ PluginImporter:
         CPU: AnyCPU
         DefaultValueInitialized: true
         OS: AnyOS
-    Linux:
-      enabled: 0
-      settings:
-        CPU: x86
     Linux64:
       enabled: 0
       settings:
         CPU: x86_64
-    OSXIntel:
+    VisionOS:
       enabled: 0
       settings:
-        CPU: AnyCPU
-    OSXIntel64:
-      enabled: 0
-      settings:
-        CPU: AnyCPU
-    WP8:
-      enabled: 0
-      settings:
-        CPU: AnyCPU
-        DontProcess: False
-        PlaceholderPath: 
+        CompileFlags: 
+        FrameworkDependencies: 
     Win:
       enabled: 0
       settings:
@@ -59,27 +56,15 @@ PluginImporter:
         PlaceholderPath: 
         SDK: AnySDK
     iOS:
-      enabled: 1
+      enabled: 0
       settings:
         CompileFlags: 
         FrameworkDependencies: 
     tvOS:
-      enabled: 0
-      settings:
-        CompileFlags: 
-        FrameworkDependencies: 
-    visionOS:
-      enabled: 0
+      enabled: 1
       settings:
         CompileFlags: 
         FrameworkDependencies: 
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 21676
-  packageName: Rewired
-  packageVersion: 1.1.65.5
-  assetPath: Assets/Rewired/Internal/Libraries/Runtime/Rewired_iOS.dll
-  uploadId: 1023140

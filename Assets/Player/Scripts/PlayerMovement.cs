@@ -133,6 +133,21 @@ public class PlayerMovement : MonoBehaviour, ILocomotionState
     }
 
     /// <summary>
+    /// Moves player to given position and rotation. Usually used for
+    /// spawning player across the game scenes.
+    /// </summary>
+    /// <param name="position">Vector3</param>
+    /// <param name="rotation">Quaternion</param>
+    public void WarpTo(UnityEngine.Vector3 position, UnityEngine.Quaternion rotation)
+    {
+        transform.SetPositionAndRotation(position, rotation);
+        velocity = UnityEngine.Vector3.zero;
+
+        ResetPlanarSpeed();
+        IsGrounded = false;
+    }
+
+    /// <summary>
     /// Init class method.
     /// </summary>
     /// <param name="playerInput">PlayerInput</param>

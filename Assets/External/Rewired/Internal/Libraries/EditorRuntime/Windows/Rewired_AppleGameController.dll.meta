@@ -1,12 +1,22 @@
 fileFormatVersion: 2
-guid: 9a1aa10b4507b3f45a558c5254e328ba
-timeCreated: 1780678195
-licenseType: Store
-PluginImporter:
+guid: 584a98bff5f80b64291789921e668a95
+AssetOrigin:
   serializedVersion: 1
+  productId: 21676
+  packageName: Rewired
+  packageVersion: 1.1.65.5
+  assetPath: Assets/Rewired/Internal/Libraries/EditorRuntime/Windows/Rewired_AppleGameController.dll
+  uploadId: 1023140
+PluginImporter:
+  externalObjects: {}
+  serializedVersion: 3
   iconMap: {}
   executionOrder: {}
+  defineConstraints: []
   isPreloaded: 0
+  isOverridable: 0
+  isExplicitlyReferenced: 0
+  validateReferences: 1
   platformData:
     Android:
       enabled: 0
@@ -20,29 +30,11 @@ PluginImporter:
       settings:
         CPU: AnyCPU
         DefaultValueInitialized: true
-        OS: Linux
-    Linux:
-      enabled: 0
-      settings:
-        CPU: x86
+        OS: Windows
     Linux64:
       enabled: 0
       settings:
         CPU: x86_64
-    OSXIntel:
-      enabled: 0
-      settings:
-        CPU: AnyCPU
-    OSXIntel64:
-      enabled: 0
-      settings:
-        CPU: AnyCPU
-    WP8:
-      enabled: 0
-      settings:
-        CPU: AnyCPU
-        DontProcess: False
-        PlaceholderPath: 
     Win:
       enabled: 0
       settings:
@@ -66,10 +58,3 @@ PluginImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 21676
-  packageName: Rewired
-  packageVersion: 1.1.65.5
-  assetPath: Assets/Rewired/Internal/Libraries/EditorRuntime/Linux/Rewired_AppleGameController.dll
-  uploadId: 1023140
