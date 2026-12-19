@@ -36,3 +36,6 @@ Desktop.ini
 
 # other files
 StartingAI.md
+
+# External packages
+Assets/External/*
