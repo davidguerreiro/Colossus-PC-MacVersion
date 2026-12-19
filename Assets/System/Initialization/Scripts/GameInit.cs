@@ -43,6 +43,9 @@ public class GameInit : MonoBehaviour
     private void InitLevel()
     {
         levelInit.Init(PlayerInit.PlayerMovement);
+
+
+        string spawnId = SceneTransition.TakeSpawnId(gameObject.scene) ?? "DefaultScene";
         levelInit.InitLevel("DefaultScene");
     }
 }

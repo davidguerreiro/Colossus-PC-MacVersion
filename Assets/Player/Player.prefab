@@ -3010,6 +3010,37 @@ Transform:
   - {fileID: 3577310666683523631}
   m_Father: {fileID: 6163753763767753897}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1598119234828787344
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7648893596005024299}
+  m_Layer: 0
+  m_Name: RaycastOrigin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7648893596005024299
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1598119234828787344}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.541, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8627347177568907704}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1610537921353381190
 GameObject:
   m_ObjectHideFlags: 0
@@ -3359,6 +3390,7 @@ GameObject:
   - component: {fileID: 514026334041661723}
   - component: {fileID: 8890045909401035358}
   - component: {fileID: 4345713139913826013}
+  - component: {fileID: 8357710981090886999}
   - component: {fileID: 2701448914777714906}
   m_Layer: 0
   m_Name: Player
@@ -3382,6 +3414,7 @@ Transform:
   m_Children:
   - {fileID: 6088099935051532004}
   - {fileID: 1517849717154923143}
+  - {fileID: 7648893596005024299}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &4932882948559879943
@@ -3500,6 +3533,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FootstepTrigger
   stepInterval: 0.35
   soundPlayer: {fileID: 8890045909401035358}
+--- !u!114 &8357710981090886999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1980123239493406442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 887d582f0992545f1bdad878b6c9216d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForwardRaycast
+  rayOrigin: {fileID: 7648893596005024299}
+  distance: 1
+  hitLayers:
+    serializedVersion: 2
+    m_Bits: 19
 --- !u!82 &2701448914777714906
 AudioSource:
   m_ObjectHideFlags: 0
