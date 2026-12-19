@@ -1,10 +1,16 @@
 using System;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.EventSystems;
 
 public class LevelInit : MonoBehaviour
 {  
     [SerializeField] 
     private PlayerSpawn[] entryPoints;
+
+    [Header("Event Hooks")]
+    [SerializeField]
+    private UnityEvent onLevelInitialized;  
 
     private PlayerMovement playerMovement;
 
@@ -15,9 +21,8 @@ public class LevelInit : MonoBehaviour
     public void InitLevel(string spawnId)
     {
         SpawnPlayer(spawnId);
-        
-        // TODO: Allow movement after cover UI fades out.
-        playerMovement.AllowPlayerFieldMovement();
+
+        onLevelInitialized?.Invoke();
     }
 
     /// <summary>

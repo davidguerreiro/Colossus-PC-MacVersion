@@ -3517,8 +3517,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d8a7884128154281ad0e52f01d7ea81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActionSoundPlayer
-  footstepClip: {fileID: 8300000, guid: fbbd3a6f9f8614e519561343ea4d9a9e, type: 3}
+  footstepClip: {fileID: 8300000, guid: b2ff61293192e473ebeca0ce78f44832, type: 3}
   dashClip: {fileID: 0}
+  crossDoorClip: {fileID: 0}
 --- !u!114 &4345713139913826013
 MonoBehaviour:
   m_ObjectHideFlags: 0

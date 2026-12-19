@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -14,6 +15,8 @@ public class Door : MonoBehaviour
 
     [SerializeField] 
     private DestinationType destinationType;
+    [SerializeField]
+    private float secondsBeforeWarp = 1f;    
 
     [Header("Same Scene")]
     [SerializeField] 
@@ -28,8 +31,10 @@ public class Door : MonoBehaviour
 
     [Header("Event hooks")]
     public UnityEvent onBeforeTraversingDoor;
+    public UnityEvent onAfterTraversingDoorSameScene;
 
     private Collider activatingPlayer;
+    private PlayerMovement playerMovement;
 
     /// <summary>
     /// Checks wheter the player can interact with the door.
@@ -49,7 +54,10 @@ public class Door : MonoBehaviour
         }
 
         activatingPlayer = other;
-        Travel(player.PlayerMovement);
+        playerMovement = player.PlayerMovement;
+
+        onBeforeTraversingDoor?.Invoke();
+        Travel();
     }
 
     /// <summary>
@@ -66,24 +74,33 @@ public class Door : MonoBehaviour
     }
 
     /// <summary>
+    /// Triggers player warp logic in game scene.
+    /// </summary>
+    public void Travel()
+    {
+        StartCoroutine(TravelRoutine());
+    }
+
+    /// <summary>
     /// Sends the player to the configured destination.
     /// </summary>
-    /// <param name="playerMovement"></param>
-    private void Travel(PlayerMovement playerMovement)
+    private IEnumerator TravelRoutine()
     {
         if (destinationType == DestinationType.OtherScene)
         {
             SceneTransition.Load(destinationSceneName, destinationSpawnId);
-            return;
+            yield return null;
         }
 
         if (destinationSpawn == null)
         {
             Debug.LogError("Assign a destination spawn to this door.", this);
-            return;
+            yield return null;
         }
         
-        onBeforeTraversingDoor?.Invoke();
+        yield return new WaitForSeconds(secondsBeforeWarp);
         playerMovement.WarpTo(destinationSpawn.Position, destinationSpawn.Rotation);
+
+        onAfterTraversingDoorSameScene?.Invoke();
     }
 }
