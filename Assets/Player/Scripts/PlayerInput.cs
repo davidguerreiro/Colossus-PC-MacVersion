@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using Rewired;
 
 /// <summary>
@@ -10,17 +11,22 @@ using Rewired;
 /// </seealso>
 public class PlayerInput : MonoBehaviour
 {
+    [Header("Events")]
+    [SerializeField]
+    private UnityEvent onActionPressed = new UnityEvent();
     private Rewired.Player rePlayer;
     private Vector3 movementAxis;
 
     // Update is called once per frame
     void Update()
     {
-        if (rePlayer != null)
+        if (rePlayer == null)
         {
-            // reads field input movement from player.
-            ReadInputFieldMovement();
+            return;
         }
+
+        // reads field input movement from player.
+        ReadInputFieldMovement();
     }
 
     /// <summary>
@@ -32,6 +38,18 @@ public class PlayerInput : MonoBehaviour
         float moveZ = rePlayer.GetAxis(RewiredConsts.Action.MoveVertical);
 
         movementAxis = new Vector3(moveX, 0, moveZ);
+    }
+
+    /// <summary>
+    /// Read press action button from player and triggers
+    /// action pressed event.
+    /// </summary>
+    private void ReadActionInput()
+    {
+        if (rePlayer.GetButtonDown(RewiredConsts.Action.Action0))
+        {
+            onActionPressed?.Invoke();
+        }
     }
 
     /// <summary>
