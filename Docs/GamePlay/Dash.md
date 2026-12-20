@@ -16,4 +16,5 @@ Player can dash at the current looking direction with a quick somersault pressin
 - Dash state cannot be canceled by player input or damage.
 - Dash state can be canceled by death (get damage and die while in dash)
 - Dash execution depends of CanMove state.
+- Event interaction with action button has priority over dash
 - We will review how Dash can cancel other states as block, shot, etc later in development. 
