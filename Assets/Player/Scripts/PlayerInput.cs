@@ -27,6 +27,9 @@ public class PlayerInput : MonoBehaviour
 
         // reads field input movement from player.
         ReadInputFieldMovement();
+
+        // reads action input from player.
+        ReadActionInput();
     }
 
     /// <summary>

@@ -13,8 +13,15 @@ public class PlayerMovement : MonoBehaviour, ILocomotionState
 {
     [Header("Configurables")]
     public bool CanMove;
+
+    /// <inheritdoc />
     public float PlanarSpeed { get; private set; }
+
+    /// <inheritdoc />
     public bool IsGrounded { get; private set; }
+
+    /// <inheritdoc />
+    public bool IsDashing => dashTimeRemaining > 0f;
 
     [Header("Movement Settings")] 
     [SerializeField]

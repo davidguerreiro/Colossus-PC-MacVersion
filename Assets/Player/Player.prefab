@@ -3391,6 +3391,7 @@ GameObject:
   - component: {fileID: 8890045909401035358}
   - component: {fileID: 4345713139913826013}
   - component: {fileID: 8357710981090886999}
+  - component: {fileID: 7160751595860840803}
   - component: {fileID: 2701448914777714906}
   m_Layer: 0
   m_Name: Player
@@ -3470,6 +3471,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7c306a4fdc5d442e8bbe0f933a4f6a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInput
+  onActionPressed:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: PlayerActionHandler, Assembly-CSharp
+        m_MethodName: HandleActionPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &514026334041661723
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3487,6 +3503,8 @@ MonoBehaviour:
   rotateSpeed: 15
   gravity: -25
   groundedDownSpeed: 4.5
+  dashSpeed: 12
+  dashDuration: 0.5
   OnAllowMovement:
     m_PersistentCalls:
       m_Calls: []
@@ -3518,7 +3536,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActionSoundPlayer
   footstepClip: {fileID: 8300000, guid: b2ff61293192e473ebeca0ce78f44832, type: 3}
-  dashClip: {fileID: 0}
+  dashClip: {fileID: 8300000, guid: 9fed098943a9c4f15b0a6232cf60b666, type: 3}
   crossDoorClip: {fileID: 0}
 --- !u!114 &4345713139913826013
 MonoBehaviour:
@@ -3551,6 +3569,19 @@ MonoBehaviour:
   hitLayers:
     serializedVersion: 2
     m_Bits: 19
+--- !u!114 &7160751595860840803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1980123239493406442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c74cb2eeca5f54eb3a05b9ffc950518d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerActionHandler
+  playerMovement: {fileID: 514026334041661723}
 --- !u!82 &2701448914777714906
 AudioSource:
   m_ObjectHideFlags: 0

@@ -20,7 +20,7 @@ public sealed class PlayerActionHandler : MonoBehaviour
             return;
         }
 
-        // playerMovement.RequestDash();
+        playerMovement.RequestDash();
     }
 
     /// <summary>

@@ -13,4 +13,9 @@ public interface ILocomotionState
     /// Checks whether the entity is grounded in the floor.
     /// </summary>
     bool IsGrounded { get; }
+
+    /// <summary>
+    /// Gets whether the entity is dashing.
+    /// </summary>
+    bool IsDashing { get; }
 }

@@ -22,6 +22,9 @@ public class LocomotionAnimation : MonoBehaviour
 
         // update animation falling or grounded.
         UpdateGroundedParam(stateSource.IsGrounded);
+
+        // update animation dash action.
+        UpdateDashAnim(stateSource.IsDashing);
     }
 
     /// <summary>
@@ -49,6 +52,14 @@ public class LocomotionAnimation : MonoBehaviour
 
         airboneTime += Time.deltaTime;
         anim.SetBool("Grounded", airboneTime < failAnimationDelay);
+    }
+
+    /// <summary>
+    /// Checks entity dash status.
+    /// </summary>
+    private void UpdateDashAnim(bool isDashing)
+    {
+        anim.SetBool("Dash", isDashing);
     }
 
     /// <summary>
