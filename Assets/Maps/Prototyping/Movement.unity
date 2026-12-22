@@ -1073,17 +1073,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d71e3d318b9bf4400bebcca0b6d10378, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
---- !u!114 &881382514 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7160751595860840803, guid: 1854fb93aba964d2bbeff4f865a8996e, type: 3}
-  m_PrefabInstance: {fileID: 7100209852312273609}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c74cb2eeca5f54eb3a05b9ffc950518d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerActionHandler
 --- !u!1001 &953465967
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3341,22 +3330,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 514026334041661723, guid: 1854fb93aba964d2bbeff4f865a8996e, type: 3}
-      propertyPath: dashSpeed
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 514026334041661723, guid: 1854fb93aba964d2bbeff4f865a8996e, type: 3}
-      propertyPath: dashDuration
-      value: 0.5
-      objectReference: {fileID: 0}
     - target: {fileID: 1980123239493406442, guid: 1854fb93aba964d2bbeff4f865a8996e, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 4322311005695673465, guid: 1854fb93aba964d2bbeff4f865a8996e, type: 3}
-      propertyPath: onActionPressed.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 881382514}
     - target: {fileID: 8627347177568907704, guid: 1854fb93aba964d2bbeff4f865a8996e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -22.83

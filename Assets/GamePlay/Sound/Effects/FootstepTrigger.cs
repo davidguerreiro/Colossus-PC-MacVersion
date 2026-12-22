@@ -28,7 +28,7 @@ public class FootstepTrigger : MonoBehaviour
     /// </summary>
     private void PlayFootSteps()
     {
-        if (!stateSource.IsGrounded || stateSource.PlanarSpeed <= 0.1f )
+        if (!stateSource.IsGrounded || stateSource.PlanarSpeed <= 0.1f || stateSource.IsDashing)
         {
             timeUntilNextStep = 0f;
             return;

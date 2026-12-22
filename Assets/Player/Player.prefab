@@ -3474,7 +3474,7 @@ MonoBehaviour:
   onActionPressed:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 7160751595860840803}
         m_TargetAssemblyTypeName: PlayerActionHandler, Assembly-CSharp
         m_MethodName: HandleActionPressed
         m_Mode: 1
@@ -3499,7 +3499,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   CanMove: 0
-  moveSpeed: 5
+  moveSpeed: 5.6
   rotateSpeed: 15
   gravity: -25
   groundedDownSpeed: 4.5
