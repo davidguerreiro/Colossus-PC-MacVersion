@@ -47,6 +47,7 @@ public class PlayerMovement : MonoBehaviour, ILocomotionState
     [Header("Events")]
     public UnityEvent OnAllowMovement;
     public UnityEvent OnRestrictMovement;
+    public UnityEvent onDashAction;
 
 
     private PlayerInput playerInput;
@@ -220,6 +221,8 @@ public class PlayerMovement : MonoBehaviour, ILocomotionState
             .normalized;
 
         dashTimeRemaining = dashDuration;
+
+        onDashAction?.Invoke();
     }
 
     /// <summary>
