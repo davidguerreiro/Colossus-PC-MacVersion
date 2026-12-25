@@ -32,6 +32,8 @@ public class GameInit : MonoBehaviour
         // Init player modules.
         PlayerInit.InitPlayerModules();
 
+        // Review if GameplayUI is needed
+
         // TODO: Add here all the other game modules initialization.
 
         onAfterLoadingEvents?.Invoke();
